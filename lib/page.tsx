@@ -18,6 +18,7 @@ export function metadataFor(lang: Lang): Metadata {
     metadataBase: new URL(site),
     title: t.title,
     description: t.description,
+    verification: { google: "E7J99Gr_8GU79DC4g6K-TtuxC5i2z37VCsDEtDleWQg" },
     alternates: { canonical: path, languages: { es: "/", en: "/en", "x-default": "/" } },
     openGraph: {
       title: t.title,
