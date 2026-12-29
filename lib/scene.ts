@@ -534,6 +534,16 @@ export function createScene(
   /** Sharpness drops a step whenever the device cannot keep up. */
   let quality = 1;
   let slow = 0;
+  /** Frames still to draw even if nothing moves: the first ones and after a resize. */
+  let pending = 60;
+  canvas.addEventListener("webglcontextrestored", () => (pending = 60));
+  const shadowSize = () => {
+    const size = wide && quality > 0.7 ? 2048 : 1024;
+    if (sun.shadow.mapSize.x === size) return;
+    sun.shadow.mapSize.setScalar(size);
+    sun.shadow.map?.dispose();
+    sun.shadow.map = null;
+  };
   const density = () => {
     const budget = Math.sqrt((wide ? 3.2e6 : 1.4e6) / (w * h));
     return Math.max(0.6, Math.min(window.devicePixelRatio, 2, budget) * quality);
@@ -545,8 +555,9 @@ export function createScene(
     wide = w >= 900;
     renderer.setPixelRatio(density());
     renderer.setSize(w, h, false);
-    sun.shadow.mapSize.setScalar(wide ? 2048 : 1024);
+    shadowSize();
     camera.aspect = w / h;
+    pending = 60;
   };
   resize();
 
@@ -557,7 +568,15 @@ export function createScene(
       slow = 0;
       renderer.setPixelRatio(density());
       renderer.setSize(w, h, false);
+      shadowSize();
+      pending = Math.max(pending, 2);
     }
+    const still =
+      Math.abs(target - shown) < 1e-5 &&
+      Math.abs(pointer.x - pointer.sx) < 1e-3 &&
+      Math.abs(pointer.y - pointer.sy) < 1e-3;
+    if (still && pending <= 0) return;
+    pending--;
     const k = first ? 1 : 1 - Math.exp(-dt * 5.5);
     shown += (target - shown) * k;
     const c = shown;
@@ -670,9 +689,11 @@ export function createScene(
     /** Height in pixels of the gap between the two lines of the name. */
     setGap: (y: number) => {
       gap = y;
+      pending = 60;
     },
     jump: (c: number) => {
       target = shown = c;
+      pending = 60;
       prevS = distance(c);
     },
     setPointer: (x: number, y: number) => {
