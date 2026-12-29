@@ -1,4 +1,5 @@
 import { content, links, type Lang } from "@/lib/content";
+import { site } from "@/lib/page";
 import Stage from "./Stage";
 
 function Name({ children }: { children: string }) {
@@ -23,19 +24,35 @@ function Out({ href, children }: { href: string; children: React.ReactNode }) {
 
 export default function Site({ lang }: { lang: Lang }) {
   const t = content[lang];
-  const person = {
+  const uai = { "@type": "CollegeOrUniversity", name: "Universidad Abierta Interamericana" };
+  const profile = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Lucas Quaroni",
-    jobTitle: t.hero.role,
-    address: { "@type": "PostalAddress", addressLocality: "Rosario", addressCountry: "AR" },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Abierta Interamericana" },
-    sameAs: [links.linkedin, links.github],
+    "@type": "ProfilePage",
+    url: lang === "es" ? `${site}/` : `${site}/en`,
+    inLanguage: lang,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${site}/#lucas-quaroni`,
+      name: "Lucas Quaroni",
+      url: `${site}/`,
+      description: t.description,
+      jobTitle: t.hero.role,
+      address: { "@type": "PostalAddress", addressLocality: "Rosario", addressRegion: "Santa Fe", addressCountry: "AR" },
+      alumniOf: uai,
+      hasCredential: t.studies.items.slice(0, 2).map((s) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: s.name,
+        credentialCategory: "degree",
+        recognizedBy: uai,
+      })),
+      knowsAbout: ["Java", "Spring Boot", "TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Oracle", "Docker", "AWS", "LLM", "WhatsApp Business API"],
+      sameAs: [links.linkedin, links.github],
+    },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
       <a className="skip" href="#profile">
         {t.skip}
       </a>

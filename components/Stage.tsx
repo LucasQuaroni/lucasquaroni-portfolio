@@ -44,7 +44,7 @@ export default function Stage() {
       try {
         scene = createScene(canvas, {
           font,
-          steps: ["2023", "2023", "2026"],
+          steps: ["2023", "2025", "2026"],
           onFrame: ({ c, bg, fg, ball }) => {
             if (bg !== lastBg) root.style.setProperty("--bg", (lastBg = bg));
             if (fg !== lastFg) root.style.setProperty("--fg", (lastFg = fg));
