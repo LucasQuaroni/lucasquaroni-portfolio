@@ -29,9 +29,9 @@ export const links = {
 
 const es: Content = {
   lang: "es",
-  title: "Lucas Quaroni, Ingeniero en Sistemas",
+  title: "Lucas Quaroni | Ingeniero en Sistemas y Full Stack Developer",
   description:
-    "Ingeniero en Sistemas y desarrollador full stack de Rosario, Argentina. Java y Spring Boot en Enerminds, productos con IA y WhatsApp en LumarSoft.",
+    "Lucas Quaroni, Ingeniero y Analista en Sistemas de Rosario, Argentina. Desarrollador full stack: Java, Spring Boot, React, Next.js, IA y WhatsApp.",
   skip: "Saltar al contenido",
   nav: {
     label: "Secciones",
@@ -54,7 +54,7 @@ const es: Content = {
   },
   profile: {
     title: "Una cosa lleva a la otra.",
-    text: "Soy Ingeniero en Sistemas y desarrollador full stack, de Rosario. En Enerminds hago software empresarial con Java y Spring Boot. En LumarSoft, el estudio que cofundé, construyo productos a medida con IA y WhatsApp.",
+    text: "Soy Ingeniero y Analista en Sistemas, y desarrollador full stack, de Rosario. En Enerminds hago software empresarial con Java y Spring Boot. En LumarSoft, el estudio que cofundé, construyo productos a medida con IA y WhatsApp.",
   },
   enerminds: {
     role: "Desarrollador Full Stack",
@@ -123,9 +123,10 @@ const es: Content = {
   },
   studies: {
     title: "Me recibí de ingeniero.",
-    lead: "Primero técnico, después ingeniero. La carrera la hice mientras trabajaba en Enerminds.",
+    lead: "Primero técnico, después analista y ahora ingeniero. La carrera la hice mientras trabajaba en Enerminds.",
     items: [
       { year: "2026", name: "Ingeniería en Sistemas Informáticos", place: "Universidad Abierta Interamericana" },
+      { year: "2025", name: "Analista en Sistemas", place: "Universidad Abierta Interamericana, título intermedio" },
       { year: "2023", name: "Técnico Superior en Desarrollo de Software", place: "Instituto Belgrano" },
       { year: "2023", name: "English Academy, nivel Advanced", place: "Coderhouse" },
     ],
@@ -140,9 +141,9 @@ const es: Content = {
 
 const en: Content = {
   lang: "en",
-  title: "Lucas Quaroni, Systems Engineer",
+  title: "Lucas Quaroni | Systems Engineer and Full Stack Developer",
   description:
-    "Systems Engineer and full stack developer from Rosario, Argentina. Java and Spring Boot at Enerminds, AI and WhatsApp products at LumarSoft.",
+    "Lucas Quaroni, Systems Engineer and Systems Analyst from Rosario, Argentina. Full stack developer: Java, Spring Boot, React, Next.js, AI and WhatsApp.",
   skip: "Skip to content",
   nav: {
     label: "Sections",
@@ -165,7 +166,7 @@ const en: Content = {
   },
   profile: {
     title: "One thing leads to another.",
-    text: "I'm a Systems Engineer and full stack developer from Rosario, Argentina. At Enerminds I build enterprise software with Java and Spring Boot. At LumarSoft, the studio I co-founded, I build custom products with AI and WhatsApp.",
+    text: "I'm a Systems Engineer, Systems Analyst and full stack developer from Rosario, Argentina. At Enerminds I build enterprise software with Java and Spring Boot. At LumarSoft, the studio I co-founded, I build custom products with AI and WhatsApp.",
   },
   enerminds: {
     role: "Full Stack Developer",
@@ -234,9 +235,10 @@ const en: Content = {
   },
   studies: {
     title: "I'm an engineer now.",
-    lead: "First the associate degree, then engineering, which I completed while working at Enerminds.",
+    lead: "First the associate degree, then systems analyst and now engineer. I completed the degree while working at Enerminds.",
     items: [
       { year: "2026", name: "B.Eng. in Computer Systems Engineering", place: "Universidad Abierta Interamericana" },
+      { year: "2025", name: "Systems Analyst", place: "Universidad Abierta Interamericana, intermediate degree" },
       { year: "2023", name: "Associate Degree in Software Development", place: "Instituto Belgrano" },
       { year: "2023", name: "English Academy, Advanced level", place: "Coderhouse" },
     ],
